@@ -26,6 +26,10 @@ export const FRUIT_INTELLIGENCE = {
     'peach': { color: 'orange', benefits: ['digestion', 'immunity'] },
     'cherry': { color: 'red', benefits: ['recovery', 'sleep'] },
     'avocado': { color: 'green', benefits: ['heart', 'brain'] },
+    'coconut': { color: 'white', benefits: ['hydration', 'digestion'] },
+    'lychee': { color: 'white', benefits: ['immunity', 'hydration'] },
+    'dragon fruit': { color: 'white', benefits: ['digestion', 'immunity'] },
+    'asian pear': { color: 'white', benefits: ['hydration', 'digestion'] },
 };
 
 export const COLOR_MAP = {
@@ -35,6 +39,7 @@ export const COLOR_MAP = {
     green: { label: 'Green', hex: '#4CAF50' },
     blue: { label: 'Blue', hex: '#2196F3' },
     purple: { label: 'Purple', hex: '#9C27B0' },
+    white: { label: 'White', hex: '#CBD5E1' },
 };
 
 export const BENEFIT_MAP = {
@@ -56,7 +61,8 @@ export const COLOR_DEFINITIONS = {
     yellow: "Of the colour of gold, butter, or a lemon; often denoting fruits rich in flavonoids and potassium, contributing to energy metabolism and enzymatic function.",
     green: "Of the colour between blue and yellow in the spectrum; coloured like grass; typically rich in chlorophyll, isothiocyanates, and vitamin K, vital for detoxification and arterial health.",
     blue: "Affected with or having the colour of the sky or the sea; indicating a high concentration of powerful antioxidants known as anthocyanins, crucial for cognitive function and memory.",
-    purple: "Of a colour intermediate between red and blue; indicating a high concentration of powerful antioxidants known as anthocyanins, crucial for cognitive function and memory."
+    purple: "Of a colour intermediate between red and blue; indicating a high concentration of powerful antioxidants known as anthocyanins, crucial for cognitive function and memory.",
+    white: "Pale, ivory, or translucent flesh; often rich in anthoxanthins, potassium, and hydrating electrolytes that support cellular defense, heart function, and steady digestion."
 };
 
 // --- BADGES --- //
