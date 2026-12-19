@@ -41,7 +41,7 @@ const Sidebar = ({ isOpen, onClose, currentView, onNavigate, onOpenSettings, onO
                     onClick={() => { onNavigate('dashboard'); if (isMobile) onClose(); }}
                 >
                     <Logo size={isCollapsed ? 36 : 32} />
-                    {!isCollapsed && <span className="text-gradient" style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>Fruitcyclopedia</span>}
+                    {!isCollapsed && <span className="text-gradient" style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>Fruition</span>}
                 </div>
                 {isMobile && (
                     <button onClick={onClose} className="icon-btn" style={{ padding: '8px' }}>

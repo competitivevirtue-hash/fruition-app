@@ -1,4 +1,4 @@
-import { Activity, Brain, Zap, Heart, Shield } from 'lucide-react';
+import { Activity, Brain, Zap, Heart, Shield, Eye, Droplets, Sparkles, Moon } from 'lucide-react';
 
 // Import all local fruit icons eagerly from the assets folder
 const localIcons = import.meta.glob('../assets/*-icon.png', { eager: true, import: 'default' });
@@ -43,6 +43,10 @@ export const BENEFIT_MAP = {
     brain: { label: 'Brain', icon: Brain, color: '#9C27B0' },
     heart: { label: 'Heart', icon: Heart, color: '#FF4D4D' },
     digestion: { label: 'Digestion', icon: Activity, color: '#2196F3' },
+    eye_health: { label: 'Eye Health', icon: Eye, color: '#FF9800' },
+    hydration: { label: 'Hydration', icon: Droplets, color: '#00BCD4' },
+    recovery: { label: 'Recovery', icon: Sparkles, color: '#E91E63' },
+    sleep: { label: 'Sleep', icon: Moon, color: '#6366F1' },
 };
 
 // --- DEFINITIONS (Collins Dictionary Style + Biological Context) --- //

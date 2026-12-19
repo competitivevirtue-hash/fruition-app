@@ -598,7 +598,7 @@ const ProfileModal = ({ isOpen, onClose, onOpenHousehold }) => {
                                 ) : (
                                     <>
                                         <h2 className="text-gradient" style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>
-                                            {showEmailForm ? (isRegistering ? 'Create Account' : 'Welcome Back') : 'Welcome to Fruitcyclopedia'}
+                                            {showEmailForm ? (isRegistering ? 'Create Account' : 'Welcome Back') : 'Welcome to Fruition'}
                                         </h2>
                                         <p style={{ color: 'var(--color-text-muted)', marginBottom: '2rem' }}>
                                             {showEmailForm ? 'Enter your details below' : 'Sign in to sync your data across devices'}

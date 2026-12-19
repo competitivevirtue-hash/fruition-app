@@ -57,7 +57,7 @@ const StatsModal = ({ isOpen, onClose }) => {
     // Bio-Impact Logic
     const bioStats = {};
     stats.consumed.forEach(item => {
-        const lowerName = item.fruitName.toLowerCase();
+        const lowerName = (item.fruitName || '').toLowerCase();
         const key = Object.keys(FRUIT_INTELLIGENCE).find(k => lowerName.includes(k));
         const info = FRUIT_INTELLIGENCE[key];
         if (info) {
@@ -70,7 +70,11 @@ const StatsModal = ({ isOpen, onClose }) => {
     // Sort bio stats
     const sortedBioStats = Object.entries(bioStats)
         .sort(([, a], [, b]) => b - a)
-        .map(([key, count]) => ({ ...BENEFIT_MAP[key], key, count }));
+        .map(([key, count]) => ({
+            ...(BENEFIT_MAP[key] || { label: key.replace(/_/g, ' '), icon: Activity, color: '#10b981' }),
+            key,
+            count
+        }));
 
     // Badges Logic
     const badges = [
@@ -203,14 +207,16 @@ const StatsModal = ({ isOpen, onClose }) => {
                                             <Activity size={20} color="#10b981" /> Bio-Impact Analysis
                                         </h3>
                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                                            {sortedBioStats.map((stat, index) => (
+                                            {sortedBioStats.map((stat, index) => {
+                                                const StatIcon = stat.icon || Activity;
+                                                return (
                                                 <div key={stat.key} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                                                     <div style={{
                                                         width: '32px', height: '32px', borderRadius: '8px',
                                                         background: `${stat.color}20`, display: 'flex', alignItems: 'center', justifyContent: 'center',
                                                         color: stat.color
                                                     }}>
-                                                        <stat.icon size={16} />
+                                                        <StatIcon size={16} />
                                                     </div>
                                                     <div style={{ flex: 1 }}>
                                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
@@ -227,7 +233,8 @@ const StatsModal = ({ isOpen, onClose }) => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                            ))}
+                                                );
+                                            })}
                                         </div>
                                     </div>
                                 )}

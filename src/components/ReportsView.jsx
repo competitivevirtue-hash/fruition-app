@@ -74,7 +74,11 @@ const ReportsView = () => {
     });
     const sortedBioStats = Object.entries(bioStats)
         .sort(([, a], [, b]) => b - a)
-        .map(([key, count]) => ({ ...BENEFIT_MAP[key], key, count }));
+        .map(([key, count]) => ({
+            ...(BENEFIT_MAP[key] || { label: key.replace(/_/g, ' '), icon: Activity, color: '#10b981' }),
+            key,
+            count
+        }));
 
     // Top Fruits Logic (Same as before)
     const fruitCounts = {};
@@ -172,11 +176,13 @@ const ReportsView = () => {
                         </h3>
                         {sortedBioStats.length > 0 ? (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                                {sortedBioStats.map((stat, index) => (
+                                {sortedBioStats.map((stat, index) => {
+                                    const StatIcon = stat.icon || Activity;
+                                    return (
                                     <div key={stat.key}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', alignItems: 'center' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                                <div style={{ padding: '8px', borderRadius: '8px', background: `${stat.color}20`, color: stat.color }}><stat.icon size={18} /></div>
+                                                <div style={{ padding: '8px', borderRadius: '8px', background: `${stat.color}20`, color: stat.color }}><StatIcon size={18} /></div>
                                                 <span style={{ fontWeight: 500 }}>{stat.label}</span>
                                             </div>
                                             <span style={{ fontWeight: 'bold', fontSize: '1.1rem' }}>{stat.count} pts</span>
@@ -185,7 +191,8 @@ const ReportsView = () => {
                                             <motion.div initial={{ width: 0 }} animate={{ width: `${(stat.count / sortedBioStats[0].count) * 100}%` }} transition={{ duration: 0.8, delay: index * 0.1 }} style={{ height: '100%', borderRadius: '4px', background: stat.color }} />
                                         </div>
                                     </div>
-                                ))}
+                                    );
+                                })}
                             </div>
                         ) : (
                             <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--color-text-muted)' }}>

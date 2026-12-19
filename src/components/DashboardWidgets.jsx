@@ -146,7 +146,7 @@ const DashboardWidgets = ({ fruits }) => {
                 <div className="benefits-list">
                     {intelligence.topBenefits.length > 0 ? (
                         intelligence.topBenefits.map((benefit, i) => {
-                            if (!benefit.label) return null; // Skip unknown
+                            if (!benefit.label || !benefit.icon) return null; // Skip unknown
                             const Icon = benefit.icon;
                             return (
                                 <div key={i} className="benefit-row">
